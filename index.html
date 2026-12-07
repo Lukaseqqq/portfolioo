@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Łukasz Portfolio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0c0c repeating-radial-gradient(circle at 80% 0%, #0c0c0c 0 18px, #151515 19px 20px);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .strona { position: relative; width: 1194px; height: 620px; margin: 0 auto; }
+
+  /* Naglowek */
+  .naglowek { position: absolute; top: 0; left: 0; right: 0; height: 90px; display: flex; align-items: center; justify-content: center; }
+  .naglowek::before, .naglowek::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #555); }
+  .naglowek::after { background: linear-gradient(90deg, #555, transparent); }
+  .tytul { font-family: Georgia, "Times New Roman", serif; font-weight: bold; font-size: 36px; color: #f7ecd2; padding: 0 36px; margin-top: -30px; }
+  .naglowek::before { margin-left: 160px; margin-top: -30px; }
+  .naglowek::after { margin-right: 160px; margin-top: -30px; }
+
+  /* Lewa kolumna */
+  .profil { position: absolute; left: 41px; top: 100px; width: 374px; height: 207px; background: #1b1b1b; border-radius: 22px; }
+  .zdjecie { position: absolute; left: 82px; bottom: 130px; height: 152px; }
+  .powitanie { position: absolute; left: 0; right: 0; bottom: 0; height: 131px; background: #a8b8b1; border-radius: 22px; text-align: center; color: #111; padding-top: 12px; }
+  .powitanie .cze { font-size: 25px; font-weight: 300; }
+  .imie { font-size: 24px; font-weight: bold; margin-top: 8px; }
+  .cytat { font-size: 14px; margin-top: 14px; }
+
+  .informacje { position: absolute; left: 41px; top: 324px; width: 374px; height: 227px; background: #1b1b1b; border-radius: 22px; padding: 20px 21px; }
+  .informacje h3 { font-size: 14px; color: #f7ecd2; margin-bottom: 8px; }
+  .kwalifikacje, .zainteresowania, .umiejetnosci { margin-bottom: 14px; }
+  .kwalifikacje .wiersz { display: flex; justify-content: space-between; font-size: 11px; line-height: 19px; padding: 0 1px; }
+  .zainteresowania p, .umiejetnosci p { font-size: 11px; line-height: 13px; }
+
+  /* Prawa kolumna */
+  .osiagniecia { position: absolute; left: 444px; top: 100px; width: 701px; height: 349px; background: #1f1f1f; border-radius: 24px; }
+  .osiagniecia .gora { position: absolute; left: 22px; right: 23px; top: 21px; display: flex; justify-content: space-between; align-items: center; }
+  .osiagniecia h2 { font-size: 16px; color: #f7ecd2; }
+  .wiecej { font-size: 12px; font-weight: bold; color: #93a29c; text-decoration: none; }
+
+  .kafelek { position: absolute; border-radius: 24px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .jasny { background: #a8b8b1; color: #111; }
+  .ciemny { background: #6f847e; color: #111; }
+  .kafelek-1 { left: 20px; top: 62px; width: 260px; height: 103px; font-size: 14px; font-weight: bold; padding: 0 20px; color: #1b1b1b; }
+  .kafelek-2 { left: 291px; top: 62px; width: 390px; height: 103px; flex-direction: column; padding-top: 6px; }
+  .kafelek-2 .opis { font-size: 16px; font-weight: bold; margin-bottom: 12px; }
+  .rozdzka { width: 342px; height: 20px; }
+  .kafelek-3 { left: 20px; top: 177px; width: 260px; height: 153px; font-size: 11.5px; font-weight: bold; line-height: 14.5px; padding: 0 22px; }
+  .kafelek-4 { left: 291px; top: 177px; width: 390px; height: 153px; justify-content: flex-start; }
+  .kafelek-4 .tekst { width: 150px; margin-left: 28px; font-size: 15px; line-height: 21px; color: #1b1b1b; }
+  .kafelek-4 .logo { margin-left: 30px; }
+
+  /* Kontakt */
+  .kontakt { position: absolute; left: 444px; top: 468px; width: 701px; height: 82px; border: 1px solid #4a4a4a; border-radius: 30px; }
+  .ikony { position: absolute; left: 19px; top: 20px; display: flex; gap: 10px; }
+  .ikona { width: 58px; height: 42px; background: #1f1f1f; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .ikona svg { width: 22px; height: 22px; fill: none; stroke: #b9c3bf; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .przycisk { position: absolute; right: 20px; top: 19px; width: 142px; height: 43px; background: #e3e7e5; color: #222; border: 0; border-radius: 14px; font-size: 13px; font-weight: bold; line-height: 15px; text-transform: uppercase; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="strona">
+
+  <header class="naglowek">
+    <h1 class="tytul">Łukasz Portfolio</h1>
+  </header>
+
+  <section class="profil">
+    <img class="zdjecie" src="lukasz.png">
+    <div class="powitanie">
+      <div class="cze">Cześć Jestem</div>
+      <div class="imie">Łukasz</div>
+      <div class="cytat">“Cytacik”</div>
+    </div>
+  </section>
+
+  <section class="informacje">
+    <div class="kwalifikacje">
+      <h3>Kwalifikacje</h3>
+      <div class="wiersz"><span>INF.02</span><span>Czerwiec 2026</span></div>
+      <div class="wiersz"><span>INF.03</span><span>Wkrótce w 2027</span></div>
+    </div>
+    <div class="zainteresowania">
+      <h3>Zainteresowania / Hobby</h3>
+      <p>Muzyka, Grafika komputerowa, Książki, Narty,<br>Piłka nożna, Okazjonalnie dłubanie w drewnie</p>
+    </div>
+    <div class="umiejetnosci">
+      <h3>Umiejętności</h3>
+      <p>Podstawy sieci komputerowych, Umiejętność pracy w zespole</p>
+    </div>
+  </section>
+
+  <section class="osiagniecia">
+    <div class="gora">
+      <h2>Osiągnięcia</h2>
+      <a class="wiecej" href="#">Więcej ↗</a>
+    </div>
+
+    <div class="kafelek kafelek-1 ciemny">Samodzielne stworzenie strony internetowej</div>
+
+    <div class="kafelek kafelek-2 jasny">
+      <div class="opis">Zdanie egzaminu z INF.02</div>
+    </div>
+
+    <div class="kafelek kafelek-3 jasny">
+      <div>Zdobycie pierwszego doświadczenia zawodowego podczas praktyk. Rozwijanie umiejętności programowania HTML i CSS. Samodzielna nauka obsługi narzędzi informatycznych.</div>
+    </div>
+
+    <div class="kafelek kafelek-4 ciemny">
+      <div class="tekst">Zdanie kursu<br>i <b>certyfikat</b> z<br><b>Cisco</b>:<br>“Introduction<br>to networks”</div>
+      <svg class="logo" width="210" height="112" viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#049fd9">
+          <rect x="29" y="38" width="6" height="20" rx="3"/>
+          <rect x="52" y="22" width="6" height="36" rx="3"/>
+          <rect x="75" y="8" width="6" height="50" rx="3"/>
+          <rect x="98" y="0" width="6" height="58" rx="3"/>
+          <rect x="121" y="8" width="6" height="50" rx="3"/>
+          <rect x="144" y="22" width="6" height="36" rx="3"/>
+          <rect x="167" y="38" width="6" height="20" rx="3"/>
+          <rect x="190" y="28" width="6" height="30" rx="3"/>
+        </g>
+        <text x="100" y="108" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="48" letter-spacing="6" fill="#049fd9">CISCO</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="kontakt">
+    <div class="ikony">
+      <a class="ikona" href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.300 1.800-2.200-.8.5-1.700.8-2.600 1a4 4 0 0 0-6.900 3.600A11.500 11.500 0 0 1 3.700 4.600a4 4 0 0 0 1.200 5.400c-.7 0-1.300-.2-1.800-.5 0 2 1.400 3.600 3.200 4-.6.2-1.200.2-1.800.1.500 1.600 2 2.700 3.700 2.800A8.100 8.100 0 0 1 2 18.100 11.500 11.500 0 0 0 8.200 20c7.500 0 11.700-6.300 11.500-12 .8-.6 1.500-1.300 2.300-2.200z"/></svg></a>
+      <a class="ikona" href="#" aria-label="E-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      <a class="ikona" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/></svg></a>
+      <a class="ikona" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2V4.500h-2.500C10.800 4.500 10 6.200 10 8v2H8v3.500h2V21h3.500v-7.500H16l.5-3.500h-3V8.500c0-.3.200-.5.500-.5z"/></svg></a>
+    </div>
+    <button class="przycisk" type="button">Wyślij<br>wiadomość</button>
+  </section>
+
+</div>
+</body>
+</html>
